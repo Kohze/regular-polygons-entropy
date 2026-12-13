@@ -1,0 +1,1049 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=29mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{25,59,80}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Regular polygons minimize the entropy of random cuts for sufficiently many vertices},
+ pdfauthor={},pdfsubject={Convex geometry and entropy},
+ pdfkeywords={convex polygons, integral geometry, cumulative paired entropy, stability}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Regular polygons and the entropy of random cuts}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\R}{\mathbb R}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\paperbyline}{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Regular polygons minimize the entropy of random cuts\\[3pt]
+   for sufficiently many vertices\par}
+  \vspace{9pt}
+  \paperbyline
+  {\small Preprint \enspace$\cdot$\enspace 13 December 2026\par}
+\end{center}
+\begin{abstract}
+For a probability law on a convex polygon, we integrate the binary entropy
+of its half-plane probabilities against invariant line measure. We then
+maximize over all laws on the polygon. At fixed perimeter, for all
+sufficiently large $k$, the regular $k$-gon uniquely minimizes this
+maximum among convex hulls of at most $k$ points, up to congruence.
+We prove a uniform stability inequality that controls both exterior
+angles and vertex positions. The proof identifies a universal cubic
+correction from short chords and then compares perturbations of the
+normal intervals on a common parameter space. For the law obtained
+by exposing a point with a uniform outer normal, we determine the
+sharp limiting stability coefficient near the disk and show that the
+same coefficient fails in every fixed neighborhood of the disk.
+\end{abstract}
+\noindent\textit{Keywords.} Convex polygons, integral geometry, cumulative paired entropy, stability.
+\section{A polygonal extremal problem}
+Let $u(x)=e^{2\pi i x}$ for $x\in\T=\R/\mathbb Z$. Use probability
+measure on $\T$ and identify the plane with $\mathbb C$.
+For a probability law $\nu$ supported on a convex polygon $K$ define
+\[
+ C(\nu)=\frac{\pi}{2}\int_\T\int_\R
+ h\big(\nu\{z:z\cdot u(x)\le a\}\big)\,da\,dx,\qquad
+ \M(K)=\sup_{\nu} C(\nu),
+\]
+where $h(p)=-p\log_2 p-(1-p)\log_2(1-p)$ with continuous endpoint
+values. The line measure here assigns mass $|z-w|$ to lines
+separating $z$ and $w$. Write $X(x)$ for the point exposed by $u(x)$
+outside the finitely many edge normals, and $\N(K)=C(X_\# dx)$.
+The latter law assigns each vertex its exterior angle in turns.
+
+Normalize the perimeter to $2\pi$ and translate to $\int X=0$.
+Allow segments with perimeter twice their length.
+Let $P_k$ be the regular $k$-gon of this perimeter, with circumradius
+$r_k=\pi/(k\sin(\pi/k))$. Write $p_i$ for the lengths of the normal
+intervals in turns, $m_i$ for their midpoints and $X_i$ for the vertices.
+Pad the $p_i$ by zeros up to $k$. Define
+\begin{align}
+ A&=k^2\sum_i p_i^3-1=\frac1k\sum_i(kp_i-1)^2(kp_i+2),\nonumber\\
+ B&=k^2\sum_{p_i>0} p_i|X_i-r_ku(m_i)|^2 .\label{AB}
+\end{align}
+
+\begin{theorem}\label{main}
+There are absolute constants $c>0$ and $k_0$ such that for $k\ge k_0$
+and every convex hull $K$ of at most $k$ points with perimeter $2\pi$,
+\begin{equation}\label{mainineq}
+ \M(K)\ \ge\ \N(K)\ \ge\ \M(P_k)+\frac{c}{k^2}(A+B).
+\end{equation}
+In particular the unique minimizer of either functional up to congruence
+is $P_k$.
+\end{theorem}
+
+\begin{corollary}\label{value}
+For all sufficiently large $k$ the minimum is
+\[
+ \pi k\tan\frac{\pi}{2k}\ \frac1k
+ \sum_{j=1}^{k-1}h(j/k)\sin(\pi j/k).
+\]
+Writing $\kappa=\operatorname{Si}(\pi)/\ln 2$, where
+$\operatorname{Si}(x)=\int_0^x\sin v\,dv/v$, it equals
+\begin{equation}\label{valueexp}
+ \kappa+\frac{\kappa\pi^2}{12k^2}
+       -\frac{\pi\zeta(3)}{4\ln 2\,k^3}+O(k^{-4}).
+\end{equation}
+\end{corollary}
+The angular term detects even one missing vertex. In particular
+a deficit $o(k^{-3})$ forces exactly $k$ vertices and both
+$\max_i|kp_i-1|=o(1)$ and $\max_i k|X_i-r_ku(m_i)|=o(1)$.
+There is no effective value of $k_0$ in this proof.
+
+We can identify the sharp asymptotic coefficient for the normal law
+as the polygons approach the disk. No rate of approach relative to
+the vertex budget is imposed.
+
+\begin{theorem}\label{sharp}
+Along every sequence with $k\to\infty$, $A+B>0$ and
+$\|X-u\|_2\to0$,
+\begin{equation}\label{sharpval}
+ \liminf \frac{k^2(\N(K)-\N(P_k))}{A+B}
+ \ \ge\ d_*=\frac{2}{5\ln2}\int_0^{1/2}
+          \frac{\sin^5(\pi t)}{t(1-t)}\,dt .
+\end{equation}
+Equality in the limit occurs for a sequence of equiangular polygons.
+The same lower bound holds with $\M$ since $\M(P_k)=\N(P_k)$.
+We make no assertion of sharpness for the optimized law.
+\end{theorem}
+
+\paragraph{Context.}
+The scalar integral in each direction is cumulative paired Shannon
+entropy \cite{klein}. A motivation for averaging over directions is
+the appearance of mean width in tensor geometry \cite{flat}. Our
+argument is geometric and uses no result on tensors. The series in Section~2 is a planar form of
+the identity relating cumulative entropies to expected sample
+ranges in \cite[Eq.~(14)]{bbl}. We derive it directly to include
+atomic laws. Averaging the projected ranges connects the problem to
+random convex hulls and randomized isoperimetric inequalities
+\cite{mcr,paouris}. Here the sampling law itself is optimized.
+Classical polygonal approximation \cite{mcclure,ludwig} starts from
+a given curve and a distance or area criterion. For comparison,
+Wang \cite{wang} studies polygonal extremizers and uniform stability
+for Sobolev quotients. The present functional depends on the masses
+of cuts and admits a lower bound obtained by sampling outer normals.
+
+\paragraph{Strategy.}
+A quadratic approximation to the entropy detects the two defects
+in \eqref{AB} up to an additive error of order $(\log k)/k$ after
+multiplication by $k^2$. We remove that error in two stages.
+First we compare the signed remainders for a competitor and $P_k$
+to accuracy $o(1/k)$. The limiting short chords can vanish, and
+the cubic contribution of longer chords requires cancellation.
+This step rules out even a single exceptional interval. Second we
+compare the two remainders to accuracy $o(A+B)$, however small
+$A+B$ is. The common quadratic form in both arguments has a local
+term and a continuous convolution kernel. We derive the kernel
+explicitly to control its change under a moving partition.
+
+\section{Lines, chords and the regular value}
+For independent samples $Y_j$ from $\nu$, let $W$ denote the
+half-perimeter functional on their convex hulls. Then
+\[
+ C(\nu)=\frac1{\ln2}\sum_{j\ge2}
+       \frac{\E W(\operatorname{conv}\{Y_1,\ldots,Y_j\})}{j(j-1)} .
+\]
+Indeed $\sum_{j\ge2}(1-p^j-(1-p)^j)/(j(j-1))=(\ln 2)h(p)$
+by the logarithm series. Each numerator is the probability of
+hitting both sides of the line, and the line mass meeting a convex
+hull equals half its perimeter by summing crossings of its edges.
+Averaging projected ranges with factor $\pi/2$ gives $W$.
+Each projected range is convex jointly in the sample points.
+Replacing each sample independently by a random vertex with that
+barycenter, using a triangulation, can only increase the series.
+For $P_k$, concavity of $C$ in the law now allows averaging over
+rotations. Thus $\M(P_k)=\N(P_k)$.
+
+For the normal law we have
+\begin{equation}\label{chords}
+ \N(K)=\frac1{4\ln 2}\int_0^1
+ \frac{\av{|X(x+t)-X(x)|}}{t(1-t)}\,dt ,
+\end{equation}
+where brackets average $x$. Indeed the parameters on one side of
+a generic line form a circular interval. For interval length $p$
+the chance that $x$ and $x+t$ lie on different sides is
+$2\min(t,1-t,p,1-p)$. Its integral against $dt/[t(1-t)]$ is
+$4(\ln 2)h(p)$ by splitting at $p,1-p$ for $p\le1/2$ and using
+symmetry. Integrate over lines by Tonelli. The same proof applies to
+the circle with $X=u$, giving $\kappa$ since
+$\int_0^1\sin(\pi t)\,dt/[t(1-t)]=2\operatorname{Si}(\pi)$.
+
+\begin{proof}[Regular value in Corollary~\ref{value}]
+The circumradius of $P_k$ is $r_k=\pi/(k\sin(\pi/k))$. Its cyclic
+distances are $d_j=2r_k\sin(\pi j/k)$, $0\le j\le k$.
+The line mass cutting off $j$ consecutive vertices between
+specified gaps, identifying complements, is
+$(2d_j-d_{j-1}-d_{j+1})/2$. This follows by the mixed
+difference of the distances across the two gaps. Only
+cuts changing side at both gaps contribute, and the two
+changes have opposite orientations. Summing over starts
+and lengths and dividing by two for the complements gives
+\[
+ \M(P_k)=k^2 r_k(1-\cos(\pi/k))
+          \frac1k\sum_{j=1}^{k-1}h(j/k)\sin(\pi j/k).
+\]
+For $g(t)=h(t)\sin(\pi t)$ the periodic extension is $C^1$.
+Its Fourier coefficients (in turns) satisfy, for $n>0$,
+\[
+ \widehat g(n)=-\frac{1}{4\pi\ln2\,n^3}+O(n^{-4}).
+\]
+Indeed near zero the expansion is
+$g(t)=(\pi/\ln2)(-t^2\ln t+t^2-t^3/2+O(t^4|\ln t|))$,
+with the reflected expansion near one. Consequently
+$g''+(2\pi/\ln2)\ln(2\sin\pi t)$ extends continuously
+and periodically with finite one-sided derivatives and
+integrable second derivative on the open interval. These
+regularity assertions follow by differentiating the analytic
+factors of the endpoint logarithms. Its coefficients are
+$O(n^{-2})$ by two integrations by parts. The log sine
+has coefficient $-1/(2n)$, by expanding
+$\ln|1-r e^{2\pi i t}|$ for $0<r<1$ and passing to the
+limit by domination by $C+|\ln\sin\pi t|$ for $r\ge1/2$.
+Since $\widehat{g''}(n)=-4\pi^2n^2\widehat g(n)$ this
+proves the formula. Summing the absolutely convergent
+Fourier series on the $k$-grid gives
+\[
+ \frac1k\sum_{j=0}^{k-1}g(j/k)
+   =\int_0^1g(t)\,dt-\frac{\zeta(3)}{2\pi\ln2\,k^3}
+                                    +O(k^{-4}).
+\]
+Now $(\pi^2/2)\int g=\kappa$ by the circle projection law,
+and the prefactor is
+$\pi k\tan(\pi/(2k))=(\pi^2/2)(1+\pi^2/(12k^2)+O(k^{-4}))$.
+Here the projection distribution on the unit circle at $-\cos\pi t$
+is $t$. This proves \eqref{valueexp} for $P_k$.
+\end{proof}
+
+\section{The quadratic form}
+Write $s(x)=X(x)\cdot u(x)$, $f=s-1$ and $f'=(2\pi)^{-1}df/dx$,
+so primes on the support function differentiate in radians. Put
+\[
+ V=k(X-u)=u(F+iq),\qquad F=kf,\quad q=kf'.
+\]
+Indeed $s$ is continuous and piecewise smooth with $s'=X\cdot iu$.
+Its mean is one by integrating projected widths. Integration by parts
+gives $\int X=2\int us$, so $F,q$ have no constant or first harmonic.
+Set $r=\pi t$, $d=2\sin r$ and write $+$ and $-$ for evaluation at $x+t$
+and $x$. In the frame $u(x+t/2)$ the chord $X_+-X_-$ has real
+component $L$ and imaginary component $P$. Directly,
+\begin{align}
+ G=k(P-d)&=\sin r(F_++F_-)+\cos r(q_+-q_-),\nonumber\\
+ H=kL/d&=\pi t\cot(\pi t)\,\frac1t\int_x^{x+t}q(y)\,dy
+                  -(q_++q_-)/2 .\label{HG}
+\end{align}
+In particular $\av{P}=d$. For $0<t<1/2$ the intervening edges
+have tangent directions within $r$ of $iu(x+t/2)$, so
+$P\ge0$ and $|L|\le P\tan r$. All chord integrals below may be
+doubled over this half range by reversing endpoints.
+Define
+\begin{align}
+ \Q(q)&=\int_0^{1/2} w(t)\av{H^2}\,dt,\qquad
+ w(t)=\frac{\sin(\pi t)}{2\ln 2\,t(1-t)},\nonumber\\
+ R_*&=|X_+-X_-|-P-L^2/(2d),\qquad
+ \mathcal R(K)=\frac{k^2}{2\ln 2}\int_0^{1/2}
+                  \frac{\av{R_*}}{t(1-t)}\,dt.\label{rem}
+\end{align}
+Thus
+\begin{equation}\label{split}
+ k^2(\N(K)-\kappa)=\Q(q)+\mathcal R(K).
+\end{equation}
+Use the half-range definition of $\Q$ also for arbitrary real
+$q\in L^2(\T)$.
+
+\begin{lemma}\label{kernel}
+Put $a=\kappa/4$. There is an even continuous periodic kernel $J$ with
+\[
+ \Q(q)=a\|q\|_2^2+\B(q,q),\qquad
+ \B(v,z)=\iint_{\T^2}J(y-x)v(x)z(y)\,dx\,dy .
+\]
+Off zero $J$ is $C^2$, with $J'(t)=O(1+|\log t|)$ and
+$J''(t)=O(1/t)$ for $0<t\le1/2$. In particular
+$\widehat J(n)=O(\log(2+|n|)/(1+n^2))$.
+On harmonics $|n|\ge2$ the eigenvalues of $\Q$ are bounded below by
+a positive constant.
+\end{lemma}
+\begin{proof}
+Set $D(t)=\pi\cot(\pi t)$. For $0<s\le1/2$,
+\begin{equation}\label{JJ}
+ J(s)=w(s)/4+\int_s^{1/2}w(t)\big((t-s)D(t)^2-D(t)\big)\,dt .
+\end{equation}
+Indeed, writing $C_q(s)=\av{q(x)q(x+s)}$, the squared integral of
+$q$ in \eqref{HG} contributes $2\int_0^t(t-s)C_q(s)\,ds$ before
+multiplication by $D^2$. The mixed term gives
+$-2D\int_0^t C_q(s)\,ds$ and the endpoint term gives
+$(C_q(0)+C_q(t))/2$. Now $\int_0^{1/2}w/2=a$.
+All exchanges follow by bounding $|C_q|\le\|q\|_2^2$.
+Differentiation gives
+\[
+ J'(1/2)=0,\qquad J''=w''/4+w'D-\pi^2 w.
+\]
+Thus $J'$ grows at most logarithmically and $J$ extends continuously.
+Integrate its Fourier integral once by parts. On $0<t<1/|n|$
+bound $J'$ absolutely, and on the remaining half interval integrate
+once more, obtaining the asserted estimate. The eigenvalues tend to
+$a$. For a mode of frequency $n\ge2$ the multiplier of $H$, apart
+from translation, is $\cot r\,\sin(nr)/n-\cos(nr)$, nonzero at
+$r=\pi/(2n)$. This proves strict positivity and hence the gap.
+\end{proof}
+
+We will also use
+\begin{equation}\label{global}
+ \N(K)-\kappa\ge c_1\|X-u\|_2^2 .
+\end{equation}
+Indeed $|X_+-X_-|-P\ge L^2/(2\pi)$ by the diameter bound $\pi$.
+Restrict to $1/4<t<1/2$ in \eqref{chords}. The same multiplier
+has a positive squared integral there for each $n\ge2$ by analyticity,
+and these integrals tend to $1/8$ by cosine averaging.
+Parseval and $\|F\|_2\le\|q\|_2/2$ prove \eqref{global}.
+
+\section{Reduction to almost equal intervals}
+Let $\Pi$ average on each positive normal interval and put
+$U=(1-\Pi)V=-k(1-\Pi)u$, $Z=\Pi V$, $B_0=\|Z\|_2^2$.
+The constants in the next estimates may depend on a fixed bound
+for $\|V\|_2$.
+\begin{lemma}\label{quant}
+We have $1+A+B\le C(1+\|V\|_2^2)$. If $\|V\|_2=O(1)$, then
+\begin{align}
+ B&\le 2B_0+O(k^{-4/3}),\qquad B_0\le 2B+O(k^{-4/3}),\nonumber\\
+ \Q(q)&\ge a\frac{\pi^2}{3}(1+A)+c_2 B_0-o(k^{-1}),\label{qlower}\\
+ \Q(q_{\reg})&=a\frac{\pi^2}{3}+o(k^{-1}) .\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Writing $\sigma(p)=\sin(\pi p)/(\pi p)$ with $\sigma(0)=1$ gives
+$\Pi u=\sigma(p_i)u(m_i)$ on each interval and
+\[
+ \|U\|_2^2=k^2\sum p_i(1-\sigma(p_i)^2)\asymp k^2\sum p_i^3 .
+\]
+Also $|\sigma(p_i)-r_k|\le C(p_i^2+k^{-2})$. These facts and
+orthogonality give the unconditional bound. Under the boundedness
+assumption, $\max p_i=O(k^{-2/3})$, so $k^2\sum p_i^5=O(k^{-4/3})$.
+This proves the comparisons for $B$ and gives
+$\|U\|_2^2=(\pi^2/3)(1+A)+O(k^{-4/3})$.
+
+The $n$th real harmonic of $F$ contributes to $V$ at $j=1\pm n$.
+Its contribution to $\Q$ is its squared $V$-norm times
+$D_n=(a+\widehat J(n))n^2/(1+n^2)$. Hence $D_n\ge c_3>0$ for
+$n\ge2$ and $|D_n-a|\le C\log(2+n)/n^2$.
+Put $e_{1\pm n}=(a-D_n)_+$ for $n\ge2$, and zero elsewhere.
+A periodic primitive of $U$ vanishing at all interval boundaries
+has size at most $Ckp_i^2$ on the $i$th interval. Thus
+\[
+ \sum_{j\ne0}|\widehat U(j)|^2/j^2\le C k^2\sum_i p_i^5 .
+\]
+Splitting at $|j|=k$, and using $\widehat U(0)=0$, yields
+$\sum e_j|\widehat U(j)|^2=O(k^{-4/3}\log k)$.
+For fixed small $\epsilon>0$,
+\[
+ \sum e_j|\widehat V(j)|^2
+ \le (1+\epsilon)(a-c_3)B_0+
+      (1+\epsilon^{-1})\sum e_j|\widehat U(j)|^2 ,
+\]
+where $c_3$ can be reduced below $a$. Subtract from
+$a\|V\|_2^2$ to obtain \eqref{qlower}. For $P_k$ only multiples of
+$k$ occur in $F$, and $\|V\|_2^2=k^2(r_k^2-1)=\pi^2/3+O(k^{-2})$.
+\end{proof}
+
+\begin{lemma}\label{coarse}
+For $\|V\|_2=O(1)$,
+\[
+ k^2(\N(K)-\N(P_k))\ge c_4(A+B)-O((\log k)/k).
+\]
+\end{lemma}
+\begin{proof}
+We first record $\|V\|_\infty=O(k^{1/3})$ in essential supremum.
+Indeed $\|f\|_\infty=O(1/k)$ by integration. In radians
+$f''\ge-C$ since $s''+s$ is the sum of the positive jumps of $s'$,
+equal to edge lengths. If $f'$ takes a positive value $v$ away
+from jumps, it stays above $v/2$ for the next $v/(2C)$ radians,
+with $C$ enlarged using the diameter bound. For negative values
+use the preceding arc. Thus $|v|^3\le C\|f'\|_2^2=O(k^{-2})$.
+
+For $t<1/k$ use $R_*\ge-d H^2/(2k^2)$ and $\|H\|_2\le C\|q\|_2$
+to lose $O(1/k)$ in $\mathcal R$. For $t\ge1/k$ put
+$D_*=(|V_+|+|V_-|)/k$. Then
+\[
+ |X_+-X_-|-P\ge \frac{L^2}{2(d+D_*)}
+ \ge \frac{L^2}{2d}-\frac{L^2D_*}{2d^2}.
+\]
+Since $\|H\|_3\le C\|q\|_3$, the loss is at most
+$C\|V\|_3^3(\log k)/k$. On intervals with $kp_i\le2$, $U$ is bounded.
+On the rest $\int |U|^2\le C A$ by \eqref{AB}, summing only those
+intervals. Both $U,Z$ are $O(k^{1/3})$ in supremum norm, so
+$\|V\|_3^3\le C+Ck^{1/3}(A+B_0)$. Apply Lemma~\ref{quant} and
+\eqref{valueexp}, absorbing the small multiple of $A+B_0$.
+\end{proof}
+
+\section{A universal cubic correction}\label{cubic}
+\begin{proposition}\label{universal}
+If $\|V\|_2=O(1)$ and $A+B=O((\log k)/k)$, then
+\[
+ k\mathcal R(K)\longrightarrow-\frac{\pi\zeta(3)}{4\ln 2}.
+\]
+Consequently
+\begin{equation}\label{small}
+ k^2(\N(K)-\N(P_k))\ge c_5(A+B)-o(k^{-1}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+It suffices to show that the limit agrees with the regular one,
+which is given by \eqref{valueexp}, \eqref{split} and
+Lemma~\ref{quant}. We work first with chords at scale $1/k$
+and then estimate the remaining signed integral.
+
+\paragraph{Bounds for the oscillating part.}
+On each interval with $kp_i\le2$ set
+$g(x)=-k\sin(2\pi(x-m_i))$, and elsewhere set $g=0$.
+It is uniformly bounded, has integral zero on each interval
+and has a primitive with supremum norm $O(1/k)$.
+Writing $q=g+e$, we have
+\[
+ \|e\|_2^2\le C(B_0+A+k^{-4}),\qquad \|e\|_\infty=O(k^{1/3}).
+\]
+Indeed the imaginary part of $\overline u U$ is $\sigma(p_i)g$
+on the indicated intervals and the others have $U$-energy $O(A)$.
+Interpolation and $dF/dx=2\pi q$ give
+\begin{equation}\label{osc}
+ \|e\|_3\log k=o(1),\quad \|q\|_4=O(1),\quad
+ \|F\|_\infty\le C(k^{-1}+\|e\|_2).
+\end{equation}
+In particular $G,H$ are bounded in $L^4(dx)$ uniformly in $t\le1/2$.
+
+\paragraph{Short chords.}
+Fix $s>0$ and take $t=s/k$. If $x$ lies on interval $i$,
+its fractional position $v$ in that interval is uniform and
+independent of the index, whose law is $p_i$. For every fixed
+number of following intervals their scaled lengths, including the
+starting one, converge jointly to one in probability. Indeed the
+total variation distance of $(p_i)$ from uniform on the padded
+list is $O(\sqrt A)$ by \eqref{AB}. Under uniform indices any fixed
+shift has the same bound on mean squared width error. One may
+place the zero entries consecutively at the end of the cyclic list.
+
+Hence $g(x+y/k)$ on $0\le y\le s$ approaches
+$\psi(v+y)=\pi-2\pi\{v+y\}$ in probability in $L^1(dy)$ and
+at both endpoints. To see this, take more than $2s+3$ consecutive
+lengths. As they tend to one, all jump locations converge and the
+sine formula converges uniformly away from jumps. The exceptional
+endpoint phases have measure zero. The same convergence holds for
+$q$ by stationarity of $x$ and \eqref{osc}. Thus, using the same
+uniform phase for all $k$,
+\begin{align*}
+ kP&\longrightarrow 2\pi s+\psi(v+s)-\psi(v)
+              =2\pi\lfloor v+s\rfloor,\\
+ H&\longrightarrow s^{-1}\int_0^s\psi(v+y)\,dy
+                     -(\psi(v+s)+\psi(v))/2
+\end{align*}
+in probability. Where the first limit is positive,
+$k^3(|X_+-X_-|-P)=(kd)^2 H^2/[k(|X_+-X_-|+P)]$
+has a limit determined by these variables, since $kL=dH\to0$.
+Where it is zero, use
+$0\le |X_+-X_-|-P\le Ct^2 P$ from the tangent directions.
+This also gives uniform integrability at fixed $s$ by \eqref{osc}.
+The subtracted term is $kd H^2/2$ after scaling and is uniformly
+integrable as well. Finally, for $0<s\le T$ and $k>4T$,
+\[
+ k^3\av{|R_*|}\le C(s^3+s)
+\]
+by $\av P=d$. Dominated convergence with measure
+$ds/[s(1-s/k)]$ proves that the integral up to $T/k$ in
+$k\mathcal R$ has the same limit as for $P_k$.
+
+\paragraph{Longer chords.}
+For each fixed $T\ge1$ we show
+\begin{equation}\label{tail}
+ \left|k^3\int_{T/k}^{1/2}\frac{\av{R_*}}{t(1-t)}\,dt\right|
+ \le C/T+o(1).
+\end{equation}
+On $P\ge d/2$, the bounds
+$L^2/(2P)-C L^4/P^3\le |X_+-X_-|-P\le L^2/(2P)$
+and the exact expansion of $1/P$ about $1/d$ give
+\[
+ |k^3R_*+GH^2/2|\le C\left(\frac{G^2H^2}{kd}+
+                                           \frac{dH^4}{k}\right).
+\]
+On $P<d/2$ we have $kd\le 2|G|$, and $t<1/4$ for large $k$
+by the supremum bound in Lemma~\ref{coarse}.
+Then $k^3(|X_+-X_-|-P)\le C(kt)^3$ by the tangent bound.
+It follows that here
+$|k^3R_*+GH^2/2|\le C(G^4+G^2H^2)/(kt)$.
+The integrated errors are $O(1/T)+O(1/k)$ by the fourth moments.
+
+In the mean of $GH^2$ replace $G$ by $\cos r(g_+-g_-)$ and $H$
+by $-(g_++g_-)/2$. The $L^3$ errors are bounded by
+$C(\|F\|_\infty+\|e\|_3+1/(kt))$ by the primitive bound.
+Thus H\"older and \eqref{osc} give total error $O(1/T)+o(1)$.
+The pure cubes cancel in the angular mean. Each mixed term,
+after translation, is a constant multiple of
+\[
+ \int_\T g(x)^2\int_{T/k}^{1/2}
+ \frac{\cos(\pi t)}{t(1-t)}g(x\pm t)\,dt\,dx.
+\]
+The inner integral is $O(1/T)$ by integration by parts since
+the weight is decreasing from at most $2k/T$ and the primitive
+is $O(1/k)$. This proves \eqref{tail}. First letting $k$ and then
+$T$ tend to infinity proves the proposition by \eqref{qlower}.
+\end{proof}
+
+\section{Comparison on moving intervals}\label{moving}
+We now work along any sequence with $k$ positive intervals, writing
+\[
+ p_i=(1+\beta_i)/k,\qquad
+ X_i=u(m_i)\left(r_k+\frac{c_i+i b_i}{k}\right),\qquad
+ S=\overline{\beta^2+b^2+c^2}.
+\]
+Here the bar denotes the arithmetic mean over indices when applied to
+real arrays. Assume
+$\max_i(|\beta_i|+|b_i|+|c_i|)=o(1)$ and $S>0$.
+In particular $A+B\asymp S$. Identify arrays with functions on
+equal intervals $I_i=[i/k,(i+1)/k)$, $0\le i<k$.
+
+\begin{proposition}\label{local}
+In this regime
+\begin{equation}\label{localformula}
+ k^2(\N(K)-\N(P_k))=a\pi^2\overline{\beta^2}+\Q(b)+o(S)
+                         \ \ge\ c_6 S
+\end{equation}
+for all sufficiently large $k$ along the sequence.
+\end{proposition}
+
+\subsection{Constraints and the local term}
+Write $h_0=\pi/k$, $w_i=1+\beta_i$, $D_0=kr_k$. The mean support
+and $\int q=0$ give
+\[
+ \overline{(D_0+c)\sin(h_0 w)}=D_0\sin h_0,\qquad
+ \overline{b\sin(h_0w)}=0 .
+\]
+Taylor expansion, $\overline\beta=0$ and
+$|(\sin(h_0 w))''|\le C h_0^3$ near $w=1$ give
+\begin{equation}\label{means}
+ |\overline c|+|\overline b|=O(S).
+\end{equation}
+For $Y_i=(D_0+c_i)\cos(h_0 w_i)-D_0\cos h_0$, continuity of
+support across the common edge gives
+\[
+ Y_{i+1}-Y_i=b_i\sin(h_0w_i)+b_{i+1}\sin(h_0w_{i+1}).
+\]
+Thus $\operatorname{osc}Y\le C\|b\|_2$ and
+$Y_i=c_i\cos h_0+O(|\beta_i|/k)$. Using \eqref{means} and absorbing
+$O(S^2)$ gives
+\begin{equation}\label{control}
+ S\le C(\|b\|_2^2+\|\beta\|_2^2).
+\end{equation}
+
+Let $I(w)=(w-\sin(2h_0w)/(2h_0))/2$ and $E(w)=w-I(w)$.
+Integrating on each interval in its midpoint frame yields
+\begin{align*}
+ \|q\|_2^2&=\overline{(D_0+c)^2 I(w)+b^2 E(w)},\\
+ 0=\int u q&=\frac1k\sum_i u(m_i)
+       \big[b_i E(w_i)-i(D_0+c_i) I(w_i)\big].
+\end{align*}
+Here $I,I',I''=O(k^{-2})$ near one and
+$D_0^2 I''(w)/2=D_0^2h_0\sin(2h_0 w)/2=\pi^2+o(1)$
+uniformly on the intervening range. The first identity, \eqref{means}
+and $\overline\beta=0$ give
+\begin{equation}\label{qdiff}
+ \|q\|_2^2-\|q_{\reg}\|_2^2
+       =\pi^2\overline{\beta^2}+\overline{b^2}+o(S).
+\end{equation}
+Rotate so that the initial boundary is zero. Then for
+$n_i=(i+1/2)/k$ we have $\max |m_i-n_i|\le C\sqrt S$ by partial
+sums of $\beta_i/k$. In the second identity subtract the zero sum
+of $-i u(n_i)D_0 I(1)$. The radial part left over is
+$O(\sqrt S/k)$ and replacing $u(m_i)E(w_i)$ by $u(n_i)$ in
+the tangential part costs $O(S+\sqrt S/k^2)$. Integrating $u$
+on each equal interval therefore gives
+\begin{equation}\label{lost}
+ |\widehat b(1)|+|\widehat b(0)|=O(S+\sqrt S/k).
+\end{equation}
+In particular the squared mass in the constant and first harmonics
+is $o(S)$, even when $S$ is smaller than every power of $1/k$.
+
+\subsection{Transport of the convolution term}
+Use the increasing lift $T_\lambda$ with $T_\lambda(0)=0$,
+$T_\lambda'=1+\lambda\beta$, $0\le\lambda\le1$.
+On $I_i$ set $\xi=k(x-n_i)$ and $z=2\pi(1+\lambda\beta_i)\xi/k$.
+Define functions in the transported coordinate by
+\begin{align}
+ F_\lambda(T_\lambda x)&=(D_0+\lambda c_i)\cos z+
+                                   \lambda b_i\sin z-k,\nonumber\\
+ q_\lambda(T_\lambda x)&=-(D_0+\lambda c_i)\sin z+
+                                   \lambda b_i\cos z.\label{path}
+\end{align}
+At the endpoints these are the actual functions for $P_k,K$.
+The intervening pieces need not give continuous support functions.
+We use them only to compare integrals.
+
+\begin{lemma}\label{Bchange}
+$\B(q,q)-\B(q_{\reg},q_{\reg})=\B(b,b)+o(S)$.
+\end{lemma}
+\begin{proof}
+Put $\delta=\sqrt S$, $\alpha=|\beta|+|b|+|c|$ and
+$p_\lambda=T_\lambda'\,(q_\lambda\circ T_\lambda)$.
+Differentiating \eqref{path} at fixed $x$ gives
+\[
+ p_1=p_0+v+z_2,\qquad v=\partial_\lambda p_\lambda|_0,\qquad
+ |v|\le C\alpha,\quad |z_2|\le C\alpha^2.
+\]
+Thus $\|z_2\|_1=O(S)$, $\|z_2\|_2=o(\delta)$.
+The bounded $p_0$ has mean zero on each cell and tends weakly
+star to zero in $L^\infty$. Also $(v-b)/\delta$ tends weakly
+to zero in $L^2$. Indeed all its terms except
+$b_i(\cos(2\pi\xi/k)-1)/\delta$ are odd in $\xi$, and this exception
+is $O(k^{-2})$ in $L^2$. For the odd terms test first against
+continuous functions using the oscillation on each cell, then use
+density. Compactness of convolution by $J$ now gives
+$\B(v,v)=\B(b,b)+o(S)$. Also $J*p_0=o(1)$ uniformly by continuity,
+so $\B(p_0,z_2)=o(S)$.
+
+For the moving kernel let $s\in[-1/2,1/2]$ represent $y-x$,
+and put $D_\beta(x,s)=s^{-1}\int_x^{x+s}\beta$. In the integral
+in $x,y$ after transport the kernel at $\lambda=1$ is
+\begin{align*}
+ J(s+sD_\beta)
+  &=J(s)+sJ'(s)D_\beta+\tfrac12s^2J''(s)D_\beta^2
+                                  +o(1)D_\beta^2 .
+\end{align*}
+The remainder is uniform by Lemma~\ref{kernel}, since
+$s^2J''(s)$ extends continuously at zero with value zero and
+$\|D_\beta\|_\infty=o(1)$. Use periodic extension across the
+half-period. The map $\beta\mapsto D_\beta$ from $L^2(dx)$ to
+$L^2(dx\,ds)$ is compact. Its images of the Fourier modes are
+orthogonal in $x$ with squared norms bounded for $n\ne0$ by
+$C\int_0^{1/2}\min(1,(ns)^{-2})\,ds=O(1/|n|)$.
+Thus $D_\beta/\delta$ ranges in a relatively compact set in $L^2$
+and $D_\beta^2/S$ in a relatively compact set in $L^1$.
+
+Here are the product estimates in detail. A quadratic kernel change
+paired with $p_0(x)p_0(y)$ is $o(S)$ since this product tends weakly
+star to zero against $L^1(\T^2)$, first on tensor products and then
+by density. The convergence is uniform on compact sets by boundedness.
+Replacing either $p_0$ by $p_1-p_0$ here costs $o(S)$ by the supremum
+bound. A linear kernel change paired with $p_0(x)v(y)$ is $o(S)$
+because $p_0(x)v(y)/\delta$ tends weakly to zero in $L^2(\T^2)$
+by the same tensor argument. Interchanging variables works as well.
+Terms involving $z_2$ or two factors $v$ with the linear kernel change
+are $o(S)$ by $\|D_\beta\|_\infty=o(1)$ and the $L^1$ bounds.
+
+The only terms left beyond $\B(b,b)$ are exactly linear, namely
+$2\B(p_0,v)$ and the linear kernel change against $p_0(x)p_0(y)$.
+Their sum is invariant under cyclic shifts of the arrays since the
+transport enters only through differences. Thus it depends only on
+their means. The $\beta$ mean is zero, and for constant unit $b$ or
+$c$ the linear kernel change vanishes and $2\B(p_0,v)=o(1)$ by
+the uniform bound on $J*p_0$. Equation~\eqref{means} finishes the proof.
+\end{proof}
+
+\subsection{Transport of the nonlinear error}
+\begin{lemma}\label{Rchange}
+$\mathcal R(K)-\mathcal R(P_k)=O(S(\log k)/k)$.
+\end{lemma}
+\begin{proof}
+In the equal coordinates integrate pairs $x,x+t$, $0<t<1/2$,
+and double. At the physical endpoints of the interpolation this
+selects one orientation of almost every unordered pair. Reversal
+changes neither the projected excess nor the subtracted square.
+Set $v=T_\lambda(x+t)-T_\lambda(x)$, $d=2\sin(\pi v)$.
+Use \eqref{HG} with $v$ in place of $t$, and $F_\lambda,q_\lambda$
+at the transported endpoints and on the transported arc.
+Define $P=d+G/k$, $L=dH/k$ by these formulas throughout.
+In particular $H$ uses an integral of $q_\lambda$. Replacing that
+integral by endpoint differences of $F_\lambda$ would be invalid
+along the path. Only the two ends of the path must represent
+actual chords. Set the integrand to zero for pairs in a common
+cell, which give zero at both ends.
+
+For different cells put
+\[
+ h_*=d+1/k,\quad \rho=d/h_*,\quad Y=P/h_*,\quad
+ W=T_\lambda'(x)T_\lambda'(x+t)\frac d{v(1-v)},\quad
+ \eta=(1+kt)^{-1}.
+\]
+After rationalizing the excess the integrand of the interpolated
+$\mathcal R$, apart from $1/(2\ln 2)$, is
+\begin{equation}\label{smooth}
+ WH^2\left(\frac{\rho}{\sqrt{Y^2+(\rho H/k)^2}+Y}-\frac12\right).
+\end{equation}
+The normalization by $h_*$ handles pairs just across an edge, for
+which $P/d$ can be arbitrarily large.
+
+Here are uniform derivative bounds, with derivatives in $\lambda$.
+For $j=1,2$ write
+\[
+ M_j=\alpha(x)^j+\alpha(x+t)^j+
+                  \frac1t\int_x^{x+t}\alpha(y)^j\,dy .
+\]
+Then $M_1^2\le3M_2$ and $\int M_2\,dx\le9S$. The quantities
+$G,H,W$ in this calculation are bounded with $j$th derivatives $O(M_j)$.
+Indeed $v/t=1+\lambda t^{-1}\int_x^{x+t}\beta$ is close to one,
+and the pulled back expressions in \eqref{path} have derivatives
+$O(\alpha^j)$. The average in $H$ is the fixed-arc average of
+$p_\lambda$ divided by $v/t$. The factors $\pi v\cot(\pi v)$
+and $d/[v(1-v)]$ extend smoothly down to zero and $v\le 3/4$.
+Since $d\asymp t$, the identities
+\[
+ 1-\rho=(1+kd)^{-1},\qquad Y-\rho=G(1-\rho)
+\]
+give $1-\rho,Y-\rho=O(\eta)$ and
+$\partial_\lambda^j(\rho,Y)=O(\eta M_j)$. Here
+$|\partial_\lambda^j d|\le Ct M_j$ by the formula for $v$.
+
+At $\lambda=0$ the forward cell offset $l$ satisfies
+$l\ge1$, $|l-kt|\le1$ and
+$P=2r_k\sin(\pi l/k)\cos\gamma$ for $|\gamma|\le\pi/k$,
+by comparing the midpoints of the cells with the two parameters.
+Thus $Y$ is bounded below by an absolute positive constant.
+The derivative bounds and $\|\alpha\|_\infty=o(1)$ preserve this
+throughout. The parenthesis in \eqref{smooth} is a smooth function
+of $(\rho,Y,\rho H/k)$ on this bounded region, vanishing at
+$(1,1,0)$. It is $O(\eta)$ with derivatives $O(\eta M_j)$
+since $1/k\le C\eta$. The same bounds hold for \eqref{smooth}.
+Consequently the integrated second derivative is
+$O(S(\log k)/k)$.
+
+The integrated first derivative at zero is cyclically invariant,
+so depends only on the three means. The $\beta$ mean vanishes.
+The coefficients of the other means are $O((\log k)/k)$ by the
+first derivative estimate on constant unit variations at zero.
+Apply \eqref{means} and Taylor's formula.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{local}]
+Combine \eqref{split}, \eqref{qdiff} and
+Lemmas~\ref{Bchange} and~\ref{Rchange}. This proves the expansion.
+By \eqref{lost} and the gap in Lemma~\ref{kernel},
+$\Q(b)\ge c\|b\|_2^2-o(S)$. Equation~\eqref{control} now proves
+the inequality.
+\end{proof}
+
+\section{Proof of the polygon inequality}
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the claimed constants did not exist, there would be a sequence
+$k\to\infty$ with $A+B>0$ and
+\[
+ k^2(\N(K)-\N(P_k))<\epsilon_k(A+B),\qquad \epsilon_k\downarrow0.
+\]
+By \eqref{global}, \eqref{valueexp} and the unconditional bound of
+Lemma~\ref{quant}, $\|V\|_2^2\le C+C\epsilon_k(1+\|V\|_2^2)$
+and hence $\|V\|_2=O(1)$. Lemma~\ref{coarse} first gives
+$A+B=O((\log k)/k)$. Proposition~\ref{universal} then gives
+$A+B=o(1/k)$. By \eqref{AB} we have
+$\sum_i(kp_i-1)^2=o(1)$, ruling out any zero entry.
+Since $\min_i kp_i\to1$, also
+$\sum_i k^2|X_i-r_ku(m_i)|^2=o(1)$.
+Thus Proposition~\ref{local} applies with $S\asymp A+B$,
+a contradiction. Finally $A+B=0$ forces $P_k$ up to congruence,
+and the uniform law attains its maximum there.
+\end{proof}
+
+\section{Sharp stability near the disk}
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+We use the eigenvalues $\lambda_n=a+\widehat J(n)$ of $\Q$,
+so $D_n=n^2\lambda_n/(1+n^2)$ for $n\ge2$.
+First we verify
+\begin{equation}\label{mingap}
+ d_* = D_2 < \inf_{n\ge3} D_n,\qquad d_*<a .
+\end{equation}
+Write $M_n=\cot r\,\sin(nr)/n-\cos(nr)$. Then
+\[
+ \int_0^{1/2}M_n^2\,dt=(1-n^{-2})/4 .
+\]
+Indeed for $U(r)=\sin(nr)/\sin r$ one has
+$(\sin^2 r\,U')'=-(n^2-1)\sin^2 r\,U$ and
+$M_n=-\sin r\,U'/n$. Integrate by parts on $[0,\pi]$ and use symmetry.
+On $0\le t\le1/2$ we have $\pi t(1-t)\le\sin(\pi t)\le4t(1-t)$.
+The lower bound follows from $\sin r\ge r-r^3/6$. For the upper
+bound use $z=1/2-t$ and $\sin(\pi z/2)\ge\sqrt2 z$ by concavity.
+As $M_2=\sin^2 r$, this gives
+\[
+ 2\ln2\,D_2\le\frac35,\qquad
+ 2\ln2\,D_n\ge\frac{\pi(n^2-1)}{4(n^2+1)}\ge\frac{\pi}{5}
+ \quad(n\ge3).
+\]
+Since $D_n\to a$, this proves \eqref{mingap}.
+
+\paragraph{Vanishing perturbations of the regular grid.}
+In the setting of Section~\ref{moving} we first strengthen
+\eqref{control} to
+\begin{equation}\label{primitive}
+ \|c\|_2^2=\sum_{n\ne0}\frac{|\widehat b(n)|^2}{n^2}+o(S).
+\end{equation}
+Indeed, by \eqref{path} the continuous periodic function
+$F_1\circ T_1-F_0$ equals $c+O(\alpha/k)$ on each cell and its
+derivative in turns is $2\pi(p_1-p_0)$. Continuity here uses the
+actual endpoint polygons. Its mean is $o(\sqrt S)$ by \eqref{means}.
+The proof of Lemma~\ref{Bchange} shows
+$(p_1-p_0-b)/\sqrt S\rightharpoonup0$ in $L^2$. The map with Fourier
+multipliers $1/(in)$ for $n\ne0$ and zero at zero is compact,
+so taking a mean-zero primitive proves \eqref{primitive}.
+Consequently \eqref{lost} and \eqref{mingap} imply
+\[
+ \Q(b)\ge d_*(\|b\|_2^2+\|c\|_2^2)-o(S).
+\]
+Since $A=3\|\beta\|_2^2+o(S)$,
+$B=\|b\|_2^2+\|c\|_2^2+o(S)$ and $a\pi^2/3>d_*$,
+Proposition~\ref{local} proves the assertion in this regime.
+
+\paragraph{All relative scales.}
+We may pass to subsequences throughout, starting with one realizing
+the lower limit. Suppose first that $\|V\|_2$ stays bounded.
+In Lemma~\ref{quant} take $c_3=d_*$ and $\epsilon=k^{-1/6}$.
+The error from the primitive is then $O(k^{-7/6}\log k)$.
+Moreover $|\sqrt B-\sqrt{B_0}|=O(k^{-2/3})$ by the same
+bound on the distance to the arc centroids. Young's inequality with parameter $k^{-1/6}$
+therefore gives
+\[
+ \Q(q)-\Q(q_{\reg})\ge
+ (a\pi^2/3)A+(d_*-o(1))B-o(k^{-1}).
+\]
+If $(A+B)k/\log k\to\infty$, the one-sided error in the proof
+of Lemma~\ref{coarse} is $o(A+B)$, as is $\mathcal R(P_k)$.
+Otherwise pass to a subsequence where $A+B=O((\log k)/k)$.
+By Proposition~\ref{universal}, the difference of the nonlinear
+errors is $o(k^{-1})$. This suffices if $k(A+B)$ stays bounded
+away from zero. In the remaining subsequence case $k(A+B)\to0$,
+the argument at the end of the proof of Theorem~\ref{main} puts us
+in the vanishing perturbation regime just treated.
+
+Finally let $\|V\|_2\to\infty$. The persistence estimate of
+Lemma~\ref{coarse} applied with $\|X-u\|_2=o(1)$ gives
+$\|X-u\|_\infty=o(1)$, since $\|f\|_\infty\le C\|f'\|_2$ and
+$|f'|^3\le C\|f'\|_2^2$ almost everywhere. On $t\ge\tau>0$
+up to $1/2$, the lower bound with $D_*$ in that lemma loses
+$o_\tau(1)\|V\|_2^2$ in \eqref{split}. On $0<t<\tau$ the
+quadratic term costs at most $C\tau\|V\|_2^2$ by \eqref{HG}.
+Taking $\tau$ to zero after the limit and using
+$\Q(q)\ge d_*\|V\|_2^2$ gives the desired lower estimate in
+units of $\|V\|_2^2$, since $k^2(\N(P_k)-\kappa)=O(1)$.
+To compare units, the unconditional bound of Lemma~\ref{quant}
+implies $\sum p_i^3=o(1)$, hence $\max p_i=o(1)$. Thus
+\[
+ \|U\|_2^2=(\pi^2/3+o(1))(1+A),\qquad
+ |\sqrt B-\sqrt{B_0}|^2\le C k^2\sum p_i^5+O(k^{-2})
+                         =o(\|V\|_2^2).
+\]
+It follows that $A+B\le(1+o(1))\|V\|_2^2$ as required.
+
+\paragraph{Attainment in the limit.}
+Take equal intervals and write $h_0=\pi/k$ as before. For any
+$\epsilon_k>0$ tending to zero choose
+\[
+ b_i=\epsilon_k\sin(4\pi n_i),\qquad
+ c_i=-\epsilon_k\tan h_0\cot(2h_0)\cos(4\pi n_i).
+\]
+The support recurrence in Section~\ref{moving} holds by addition
+formulas. Thus consecutive vertices differ along the prescribed
+tangents. Their oriented edge lengths are
+\[
+ \frac{2\pi+(c_i+c_{i+1})\sin h_0+(b_{i+1}-b_i)\cos h_0}{k}
+               =2\pi/k+O(\epsilon_k/k^2).
+\]
+These lengths are positive and sum to $2\pi$. The directions turn
+once in increasing order, so the polygon is convex with the required
+normals. Centering follows by summing frequencies $1,3,-1$ on the
+grid for $k>3$. We have $A=0$, $B/\epsilon_k^2\to5/8$ and
+$b/\epsilon_k\to\sin(4\pi x)$ in $L^2$.
+Equation~\eqref{localformula} now gives limit $4\lambda_2/5=d_*$.
+\end{proof}
+
+\begin{proposition}\label{outside}
+For the normal law, no fixed neighborhood $\|X-u\|_2<\epsilon$
+with $\epsilon>0$ can replace the convergence assumption in
+Theorem~\ref{sharp}, even for equiangular polygons.
+\end{proposition}
+\begin{proof}
+Fix a sufficiently small $\delta>0$ and use the smooth support
+function $s=1-(\delta/2)\cos(2\theta)$ in radians. Indeed
+$s+s''=1+(3\delta/2)\cos(2\theta)>0$, so $X=e^{i\theta}(s+i s')$
+traces a strictly convex curve with this support function.
+It is centered and has mean support one. Use $\N$ for the entropy of its exposed point under uniform normals.
+Formula~\eqref{chords} applies by the same interval argument. For midpoint angle $\phi$
+and $z=\sin^2 r$, direct substitution gives
+\[
+ P/d=1+\delta(3/2-z)\cos(2\phi),\qquad L/d=\delta z\sin(2\phi).
+\]
+Since $P/d$ is bounded away from zero, the expansion under the
+integral is uniform. Averaging over $\phi$ gives
+\[
+ \N-\kappa=\frac{\lambda_2}{2}\delta^2+
+ \frac{\delta^4}{32}\int_0^{1/2} w(t)z^2(9-12z+z^2)\,dt
+ +O(\delta^6).
+\]
+Indeed expand the normalized excess as
+$(L/d)^2/(2P/d)-(L/d)^4/(8(P/d)^3)+O(\delta^6)$ and use
+the weight $2w$. Odd powers average to zero.
+The integral without $w$ is $-13/256$ by the even sine moments,
+and its integrand changes sign just once from positive to negative.
+The weight is increasing. In fact the sign of its derivative is
+that of $\pi t(1-t)\cos r-(1-2t)\sin r$, which vanishes at both
+endpoints and has derivative $(2-\pi^2t(1-t))\sin r$ changing
+sign once. Comparing with the constant weight at the sign change
+proves strict negativity. Thus
+$(\N-\kappa)/\|X-u\|_2^2<d_*$ since $\|X-u\|_2^2=5\delta^2/8$.
+
+Intersect the supporting halfplanes at equally spaced normals,
+then center and normalize perimeter. The intersection point of
+adjacent tangent lines, in the frame of the first normal, has
+coordinates
+\[
+ \left(s(\theta),
+ \frac{s(\theta+\omega)-s(\theta)\cos\omega}{\sin\omega}\right),
+ \qquad \omega=2\pi/k .
+\]
+This gives uniform $O(1/k)$ approximation of exposed points on
+each normal interval, with the normalization tending to the
+identity. All tangencies are strict, so all sides are present.
+Consequently $A=0$, $B/k^2\to5\delta^2/8$. The normal entropies
+converge by dominated convergence in \eqref{chords}, since the
+mean chord is at most $2\pi\min(t,1-t)$ by summing crossed edges.
+The limiting ratio is therefore strictly below $d_*$.
+Taking $\delta$ arbitrarily small proves the assertion. This example
+concerns the normal law only.
+\end{proof}
+
+\clearpage
+\section{Examples and an open question}
+The two limits in Section~8 can be compared on the same vertex
+budgets. Table~\ref{tab:diagnostic} gives numerical checks of the normalized
+entropy gap. The first data column uses the regular
+$(k-1)$-gon. The next uses the equiangular family from that section with
+$\epsilon_k=10^{-14}r_k$ at the listed sizes.
+The last uses the tangent construction of Proposition~\ref{outside}
+at $\delta=1/4$.
+\begin{table}[htbp]
+\centering
+\caption{Normalized gap $k^2(\N(K)-\N(P_k))/(A+B)$ for three polygon families.}
+\label{tab:diagnostic}
+\smallskip
+\begin{tabular}{r r r r}
+\toprule
+$k$ & One missing vertex & Second harmonic & Fixed deformation\\
+\midrule
+32  & 2.136066 & 0.423682 & 0.423177\\
+64  & 2.166196 & 0.424561 & 0.424084\\
+128 & 2.181663 & 0.424783 & 0.424313\\
+\bottomrule
+\end{tabular}
+\end{table}
+The reference value is $d_*\simeq0.424857$. The finite ratios in
+the middle column approach this value from below over the sizes
+shown. Theorem~\ref{sharp} asserts a limiting inequality.
+The computation uses line masses directly. With cyclically ordered
+vertices write $d_{ij}=|X_i-X_j|$. For $i<j$ the line mass cutting
+off vertices $i,\ldots,j-1$ up to complement is
+\[
+ (d_{i-1,j-1}+d_{ij}-d_{i,j-1}-d_{i-1,j})/2.
+\]
+Multiply by $h(\sum_{\ell=i}^{j-1}p_\ell)$ and sum over unordered
+gap pairs. The accompanying script \emph{experiments.py} uses 65 decimal
+digits of working precision and also checks alternating widths and a single displaced
+vertex. None of the proofs depend on these computations.
+
+\paragraph{A global obstruction for the optimized entropy.}
+A different example gives a bound for both functionals. For even
+$k$ orient $P_k$ with two vertical edges and form the Minkowski sum
+\[
+ K_k=(1-k^{-1})[-i\pi/2,i\pi/2]+k^{-1}P_k.
+\]
+Only the lengths of those two edges increase from the scaled polygon,
+so all $k$ exterior angles remain equal. The perimeter is $2\pi$
+and central symmetry gives the required centering. As $k\to\infty$,
+the exposed points converge almost everywhere to the endpoints of
+the segment chosen by the sign of $\sin(2\pi x)$. Thus $A=0$ and
+$B/k^2\to\pi^2/4-1$ by bounded convergence, since the mean support
+is one and $r_ku(m_i)$ approaches $u(x)$ uniformly.
+The two-point law on a diameter gives $\M(K_k)\ge\operatorname{diam}K_k
+\to\pi$, while $h\le1$ gives $\M(K_k)\le\pi$. Consequently
+\[
+ \lim_{k\to\infty,\ k\ {\rm even}}
+ \frac{k^2(\M(K_k)-\M(P_k))}{A+B}
+ =\frac{\pi-\kappa}{\pi^2/4-1}<d_* .
+\]
+For example $\operatorname{Si}(\pi)>1.84$ by its first four
+alternating terms, and $d_*\ge64/(75\pi\ln2)$ by $t(1-t)\le1/4$.
+Together with $3.14<\pi<22/7$ and $\ln2<0.7$ these suffice.
+Thus a uniform constant in Theorem~\ref{main} cannot exceed this
+segment limit, even with $\N$ replaced by $\M$.
+
+\paragraph{Small polygons.}
+The argument leaves the small values of $k$ undecided. Does the regular polygon minimize $\M$ for
+every $k\ge4$? For $k=3$, uniform weights give exactly
+$h(1/3)$ times half the perimeter on every triangle, since every cutting line isolates a vertex.
+Equality at this value forces equal isolating masses by
+stationarity of the weights since $h'(1/3)\ne0$, hence an
+equilateral triangle. A segment attains half the perimeter.
+
+\clearpage
+\section*{Research transparency}
+\paragraph{Data and code.}
+The accompanying archive contains the polygon coordinates, vertex
+probabilities, cut masses, numerical outputs and Python source needed
+to reproduce Table~\ref{tab:diagnostic}. All inputs are generated
+from the stated families. The release includes 39 polygon configurations,
+2,620 vertex records and 139,764 unordered pairs of gaps. All nine
+numerical entries in the table are checked against the source during
+regeneration.
+
+\paragraph{Disclosure.}
+AI systems assisted with the mathematical arguments, numerical
+experiments, adversarial checks and preparation of the manuscript.
+The proofs await independent expert review.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{bbl} N.~Balakrishnan, F.~Buono and M.~Longobardi.
+\href{https://doi.org/10.1007/s11009-021-09850-0}{On cumulative entropies in terms of moments of order statistics}.
+\emph{Methodol. Comput. Appl. Probab.} \textbf{24} (2022), 345--359.
+
+\bibitem{klein} I.~Klein, B.~Mangold and M.~Doll.
+\href{https://doi.org/10.3390/e18070248}{Cumulative paired $\varphi$-entropy}.
+\emph{Entropy} \textbf{18} (2016), article 248.
+
+\bibitem{ludwig} M.~Ludwig.
+\href{https://doi.org/10.1007/s000130050203}{Asymptotic approximation of convex curves, the Hausdorff metric case}.
+\emph{Arch. Math.} \textbf{70} (1998), 331--336.
+
+\bibitem{mcr} S.~N.~Majumdar, A.~Comtet and J.~Randon-Furling.
+\href{https://arxiv.org/abs/0912.0631}{Random convex hulls and extreme value statistics}.
+\emph{J. Stat. Phys.} \textbf{138} (2010), 955--1009.
+
+\bibitem{mcclure} D.~E.~McClure and R.~A.~Vitale.
+\href{https://doi.org/10.1016/0022-247X(75)90125-0}{Polygonal approximation of plane convex bodies}.
+\emph{J. Math. Anal. Appl.} \textbf{51} (1975), 326--358.
+
+\bibitem{flat} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}
+{Euclidean geometry in the asymptotic spectrum of tensors}.
+OpenAI Math Release, 24 November 2026, Theorem~1.1.
+
+\bibitem{paouris} G.~Paouris and P.~Pivovarov.
+Randomized isoperimetric inequalities.
+\href{https://arxiv.org/abs/1607.00519}{arXiv:1607.00519} (2016).
+
+\bibitem{wang} H.~Wang.
+The P\'olya--Szeg\H{o} inequalities for polygons.
+\href{https://arxiv.org/abs/2611.22305}{arXiv:2611.22305} (2026).
+\end{thebibliography}
+\end{document}
