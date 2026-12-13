@@ -1,19 +1,19 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=30mm,top=29mm,bottom=29mm,headheight=15pt,headsep=13pt]{geometry}
-\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
 \usepackage{amsmath,amsthm,booktabs}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype,fancyhdr,xcolor}
+\usepackage{newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+
+\usepackage{microtype,xcolor}
 \definecolor{ink}{RGB}{25,59,80}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Regular polygons minimize the entropy of random cuts for sufficiently many vertices},
- pdfauthor={},pdfsubject={Convex geometry and entropy},
+ pdfauthor={Robin Gounder and Samuel Schmidt},pdfsubject={Convex geometry and entropy},
  pdfkeywords={convex polygons, integral geometry, cumulative paired entropy, stability}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape Regular polygons and the entropy of random cuts}
-\fancyhead[R]{\small\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.1em minus 0.1em}
 \widowpenalty=10000
 \clubpenalty=10000
 \raggedbottom
@@ -32,31 +32,33 @@
 \newcommand{\R}{\mathbb R}
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{2em}
-\newcommand{\paperbyline}{}
+
+\title{Regular polygons minimize the entropy of random cuts\\for sufficiently many vertices}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{December 2026}
 \begin{document}
-\thispagestyle{plain}
-\begin{center}
-  {\LARGE\bfseries Regular polygons minimize the entropy of random cuts\\[3pt]
-   for sufficiently many vertices\par}
-  \vspace{9pt}
-  \paperbyline
-  {\small Preprint \enspace$\cdot$\enspace 13 December 2026\par}
-\end{center}
+\maketitle
 \begin{abstract}
+\bfseries\boldmath
 For a probability law on a convex polygon, we integrate the binary entropy
-of its half-plane probabilities against invariant line measure. We then
-maximize over all laws on the polygon. At fixed perimeter, for all
-sufficiently large $k$, the regular $k$-gon uniquely minimizes this
-maximum among convex hulls of at most $k$ points, up to congruence.
-We prove a uniform stability inequality that controls both exterior
-angles and vertex positions. The proof identifies a universal cubic
-correction from short chords and then compares perturbations of the
-normal intervals on a common parameter space. For the law obtained
-by exposing a point with a uniform outer normal, we determine the
-sharp limiting stability coefficient near the disk and show that the
-same coefficient fails in every fixed neighborhood of the disk.
+of its half-plane probabilities against invariant line measure and maximize
+over all laws on the polygon. At fixed perimeter, for all sufficiently large
+$k$, the regular $k$-gon uniquely minimizes this maximum among convex hulls
+of at most $k$ points, up to congruence. A uniform stability inequality
+controls both exterior angles and vertex positions. We determine the sharp
+leading cost of losing vertices when the number lost is small compared
+with $k$. The proof identifies a universal cubic correction from short
+chords and compares perturbations of the normal intervals on a common
+parameter space. For the law obtained by exposing a point with a uniform
+outer normal, we determine the sharp limiting stability coefficient near
+the disk and show that the same coefficient fails in every fixed
+neighborhood of the disk. The proof gives no explicit threshold for $k$.
 \end{abstract}
-\noindent\textit{Keywords.} Convex polygons, integral geometry, cumulative paired entropy, stability.
+\noindent\textbf{Keywords}\quad Convex polygons, integral geometry, cumulative paired entropy, stability.
+
 \section{A polygonal extremal problem}
 Let $u(x)=e^{2\pi i x}$ for $x\in\T=\R/\mathbb Z$. Use probability
 measure on $\T$ and identify the plane with $\mathbb C$.
@@ -758,6 +760,41 @@ a contradiction. Finally $A+B=0$ forces $P_k$ up to congruence,
 and the uniform law attains its maximum there.
 \end{proof}
 
+\paragraph{The cost of missing vertices.}
+Let $F$ denote either $\M$ or $\N$. Fix an integer $h\ge1$ and
+put $n=k-h$. For $n\ge k_0$ the least possible gap above
+$F(P_k)$ among polygons with at most $n$ vertices is attained
+uniquely up to congruence by $P_n$. More precisely, uniformly
+for $1\le h\le k/2$ as $k\to\infty$,
+\begin{equation}\label{missing}
+ \min_{\#\operatorname{vert}(K)\le k-h}
+ \big(F(K)-F(P_k)\big)
+ =\frac{\kappa\pi^2}{6}\frac{h}{k^3}
+    +O\!\left(\frac{h^2}{k^4}\right).
+\end{equation}
+Here vertices are extreme points and the perimeter remains $2\pi$.
+In particular the leading term is sharp whenever $h=o(k)$.
+
+Indeed, apply Theorem~\ref{main} with budget $n$ and subtract the
+two expansions in \eqref{valueexp}. The quadratic term uses
+$n^{-2}-k^{-2}=2h/k^3+O(h^2/k^4)$. The cubic difference is
+$O(h/k^4)$ and both remainders are $O(k^{-4})$. An expansion
+ending with an unspecified $O(k^{-3})$ error would not determine
+the cost of even one missing vertex.
+
+For fixed $h$, suppose a sequence with at most $n$ vertices has
+gap at most $(h\kappa\pi^2/6+o(1))/k^3$. Its gap above $F(P_n)$
+is then $o(n^{-3})$. With $A_n,B_n$ denoting \eqref{AB} at
+budget $n$, Theorem~\ref{main} gives $n(A_n+B_n)=o(1)$.
+A padded zero contributes two to $nA_n$, so eventually the
+polygon has exactly $n$ vertices. Moreover
+\[
+ \max_i |np_i-1|^2\le nA_n/2,\qquad
+ \max_i n^2|X_i-r_nu(m_i)|^2\le 2nB_n ,
+\]
+where the second estimate uses $\min_i np_i\ge1/2$ for large $n$.
+Both maxima therefore tend to zero.
+
 \section{Sharp stability near the disk}
 \begin{proof}[Proof of Theorem~\ref{sharp}]
 We use the eigenvalues $\lambda_n=a+\widehat J(n)$ of $\Q$,
@@ -923,7 +960,6 @@ Taking $\delta$ arbitrarily small proves the assertion. This example
 concerns the normal law only.
 \end{proof}
 
-\clearpage
 \section{Examples and an open question}
 The two limits in Section~8 can be compared on the same vertex
 budgets. Table~\ref{tab:diagnostic} gives numerical checks of the normalized
@@ -995,7 +1031,6 @@ Equality at this value forces equal isolating masses by
 stationarity of the weights since $h'(1/3)\ne0$, hence an
 equilateral triangle. A segment attains half the perimeter.
 
-\clearpage
 \section*{Research transparency}
 \paragraph{Data and code.}
 The accompanying archive contains the polygon coordinates, vertex
@@ -1006,10 +1041,8 @@ from the stated families. The release includes 39 polygon configurations,
 numerical entries in the table are checked against the source during
 regeneration.
 
-\paragraph{Disclosure.}
-AI systems assisted with the mathematical arguments, numerical
-experiments, adversarial checks and preparation of the manuscript.
-The proofs await independent expert review.
+\paragraph{AI disclosure.}
+OpenAI models, including Codex, assisted with developing the mathematical arguments, searching for counterexamples, reviewing the literature, writing and checking the numerical experiments, and drafting and revising the manuscript. Separate AI-assisted reviews tested individual proof steps. These checks do not constitute independent human peer review.
 
 \begin{thebibliography}{99}
 \small
